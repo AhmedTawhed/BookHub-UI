@@ -1,59 +1,136 @@
-# BookhubUi
+# 📚 BookHub UI
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+![Angular](https://img.shields.io/badge/Angular-21-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Live-success?style=for-the-badge)
 
-## Development server
+**BookHub UI** is a modern, fully-featured **Angular 21** frontend for the [BookHub API](https://github.com/AhmedTawhed/BookHub). Built with the latest Angular best practices — standalone components, signal-based state management, lazy-loaded features, and a clean feature-based architecture.
 
-To start a local development server, run:
+---
+
+## ⚡ TL;DR (Why It's Impressive)
+- ✅ **Angular 21 Standalone Components** → no NgModules, tree-shakeable by default
+- ✅ **Signal-Based State Management** → `signal()`, `computed()`, `effect()` throughout
+- ✅ **Lazy Loaded Features** → each route loaded on demand, optimized bundle splitting
+- ✅ **JWT Auth with Role Guards** → Admin, User, and public route protection
+- ✅ **Functional HTTP Interceptor** → auto-attaches Bearer token to every request
+- ✅ **Zoneless Change Detection** → `provideZonelessChangeDetection()` for Angular 21
+- ✅ **Full CRUD UI** → Admin can manage books & categories with inline forms
+- ✅ **Reactive Search & Filter** → client-side computed signals for instant filtering
+- ✅ **Clean Architecture** → core / features / shared separation of concerns
+- ✅ **TailwindCSS** → responsive, utility-first design system
+
+---
+
+## 🚀 Live Demo
+- **API:** [https://bookhub-9x8b.onrender.com/swagger/index.html](https://bookhub-9x8b.onrender.com/swagger/index.html)
+
+> Render free tier may take 30–60s to wake up on first request.
+
+---
+
+## 🏗 Architecture
+
+```
+src/app/
+├── core/
+│   ├── models/          # TypeScript interfaces matching all API DTOs
+│   ├── services/        # HttpClient services (auth, book, category, review, favorite)
+│   ├── store/           # AuthStore — signal-based singleton state
+│   ├── interceptors/    # JWT interceptor (functional)
+│   ├── guards/          # auth.guard, admin.guard, user.guard
+│   └── utils/           # JWT decoder utility
+├── features/
+│   ├── auth/            # Login & Register (lazy loaded)
+│   ├── books/           # Book list & detail (lazy loaded)
+│   ├── profile/         # User profile (lazy loaded, auth-guarded)
+│   ├── favorites/       # User favorites (lazy loaded, user-guarded)
+│   └── admin/           # Admin books & categories (lazy loaded, admin-guarded)
+└── shared/
+    └── components/      # Navbar, Footer, BookCard, StarRating
+```
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Angular 21 (Standalone, Zoneless) |
+| Language | TypeScript 5.9 |
+| State | Angular Signals (`signal`, `computed`) |
+| Styling | TailwindCSS v3 |
+| HTTP | Angular HttpClient + functional interceptors |
+| Routing | Angular Router with lazy loading |
+| Forms | Angular Template-driven Forms |
+| Auth | JWT decode + localStorage persistence |
+
+---
+
+## ✨ Features
+
+### 🔒 Auth & Roles
+- Register / Login with JWT token storage
+- JWT claims decoded client-side to extract role immediately (no extra API call)
+- Route guards: `authGuard`, `adminGuard`, `userGuard`
+- Auto-attach token to all HTTP requests via functional interceptor
+
+### 📚 Books
+- Paginated book grid with responsive layout
+- Client-side search (title/author), category filter, and sort — all via `computed()` signals
+- Book detail page with average rating, review count, and full reviews list
+
+### ⭐ Reviews
+- Add / Edit / Delete own reviews with star rating
+- Duplicate review prevention checked by userId decoded from JWT
+
+### ❤️ Favorites
+- Add books to favorites from any book card
+- Manage favorites list with instant removal
+
+### 🛡️ Admin Panel
+- Inline Add / Edit forms for books and categories
+- Delete with confirmation
+- Category dropdown fetched from live API
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 20+
+- Angular CLI 21: `npm install -g @angular/cli`
+
+### Installation
+
+```bash
+git clone https://github.com/AhmedTawhed/bookhub-ui.git
+cd bookhub-ui
+npm install
+```
+
+### Configuration
+
+Update `src/environments/environment.ts`:
+
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: 'https://bookhub-9x8b.onrender.com/api'
+};
+```
+
+### Run
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open [http://localhost:4200](http://localhost:4200)
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🔗 Related
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Backend API:** [BookHub API](https://github.com/AhmedTawhed/BookHub) — ASP.NET Core 9, Clean Architecture, JWT, Entity Framework Core, deployed on Render
