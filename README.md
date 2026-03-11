@@ -9,6 +9,14 @@
 
 ---
 
+## 📸 Screenshots
+
+![Books List](screenshots/books-list.png)
+![Book Detail](screenshots/book-detail.png)
+![Admin Panel](screenshots/admin-panel.png)
+
+---
+
 ## ⚡ TL;DR
 
 - ✅ **Angular 21 + Signals** → reactive, tree-shakeable, no NgModules
